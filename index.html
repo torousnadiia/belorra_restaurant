@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BELLORA — ресторан сучасної європейської кухні. Переглядайте меню та оформлюйте замовлення онлайн.">
+  <meta name="theme-color" content="#18251f">
+  <title>BELLORA — ресторан європейської кухні</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#18251f;--cream:#f6f2e9;--paper:#fffdf8;--olive:#78836a;--gold:#c69b59;--muted:#77786f;--line:#e8e1d5}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}
+    .topbar{background:var(--ink);color:#f8f3e8;text-align:center;padding:9px 16px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+    header{position:sticky;top:0;z-index:20;background:rgba(246,242,233,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1200px;margin:auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .logo{font-family:"Playfair Display",serif;font-size:29px;font-weight:700;letter-spacing:4px}.logo span{color:var(--gold)}
+    .navlinks{display:flex;gap:30px;font-size:13px;color:#4f554e}.navlinks a:hover{color:var(--gold)}
+    .cart-btn{border:1px solid var(--ink);background:var(--ink);color:white;padding:11px 17px;border-radius:2px;font-size:12px;letter-spacing:.5px}.cart-btn b{color:#e5c18b;margin-left:7px}
+    .hero{min-height:610px;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:#fff}
+    .hero-copy{padding:90px max(45px,calc((100vw - 1200px)/2));padding-right:55px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+    .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600}
+    h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}h1{font-size:clamp(48px,6vw,78px);line-height:1.04;margin:22px 0}
+    .hero-copy p{color:#d1d2c9;line-height:1.8;max-width:440px;font-size:15px}
+    .primary{display:inline-block;background:var(--gold);color:#18251f;border:0;padding:15px 25px;margin-top:24px;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:.2s}.primary:hover{background:#dfbd87;transform:translateY(-2px)}
+    .hero-image{min-height:610px;background:linear-gradient(90deg,rgba(24,37,31,.12),transparent),url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1500&q=85") center/cover}
+    .intro{max-width:900px;margin:0 auto;padding:86px 28px;text-align:center}.intro h2{font-size:42px;margin:14px 0}.intro p{max-width:660px;margin:0 auto;color:var(--muted);line-height:1.9;font-size:14px}
+    .section{max-width:1200px;margin:auto;padding:35px 28px 90px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.section-head h2{font-size:46px;margin:8px 0 0}.section-head p{max-width:380px;color:var(--muted);font-size:13px;line-height:1.7}
+    .filters{display:flex;gap:9px;flex-wrap:wrap;margin:25px 0 30px}.filter{border:1px solid #d8d1c5;background:transparent;padding:10px 17px;border-radius:30px;font-size:12px;color:#53584f}.filter.active,.filter:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.dish{background:var(--paper);border:1px solid var(--line);transition:.25s;overflow:hidden}.dish:hover{transform:translateY(-4px);box-shadow:0 12px 30px #18251f12}.dish img{width:100%;height:220px;object-fit:cover;display:block}.dish-body{padding:19px 20px 21px}.dish-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.dish h3{font-size:22px;margin:0 0 8px}.price{white-space:nowrap;color:#9b7138;font-weight:700;font-size:14px}.dish p{font-size:12px;line-height:1.7;color:var(--muted);min-height:42px;margin:4px 0 17px}.add{width:100%;padding:11px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:11px;letter-spacing:1px;text-transform:uppercase}.add:hover{background:var(--ink);color:white}
+    .story{background:#e9e5da;padding:80px 28px}.story-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.story img{width:100%;height:420px;object-fit:cover}.story h2{font-size:45px;line-height:1.12;margin:14px 0}.story p{font-size:14px;color:#65685f;line-height:1.9}.story .primary{margin-top:12px}
+    .info{max-width:1100px;margin:auto;padding:85px 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:35px;text-align:center}.info h3{font-size:22px;margin:12px 0}.info p{font-size:13px;color:var(--muted);line-height:1.8}.info .symbol{font-size:24px;color:var(--gold)}
+    footer{background:var(--ink);color:#f6f2e9;padding:55px 28px 22px}.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}.footer-brand{max-width:330px}.footer-brand .logo{font-size:27px}.footer-brand p,.footer-col p,.footer-col a{font-size:12px;color:#c1c6bb;line-height:1.9}.footer-col h4{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin:5px 0 14px}.copyright{max-width:1200px;margin:35px auto 0;padding-top:18px;border-top:1px solid #ffffff22;color:#aeb5a9;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .overlay{position:fixed;inset:0;background:#0008;z-index:40;display:none}.overlay.show{display:block}.drawer{position:fixed;z-index:50;right:0;top:0;height:100%;width:min(440px,100%);background:var(--paper);padding:28px;transform:translateX(105%);transition:.3s;overflow:auto}.drawer.show{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}.drawer h2{font-size:30px;margin:0}.close{border:0;background:none;font-size:27px;color:var(--ink)}.cart-list{padding:12px 0}.cart-row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.cart-row strong{font-family:"Playfair Display",serif;font-size:17px}.cart-row small{display:block;color:var(--muted);margin-top:5px}.qty{display:flex;align-items:center;gap:9px}.qty button{width:25px;height:25px;border:1px solid var(--line);background:white}.total{display:flex;justify-content:space-between;font-weight:700;font-size:16px;padding:18px 0;border-top:1px solid var(--line)}.checkout{width:100%;margin-top:8px}.empty{color:var(--muted);font-size:13px;padding:25px 0}
+    .modal{position:fixed;z-index:60;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:#0009}.modal.show{display:flex}.modal-card{width:min(520px,100%);background:var(--paper);padding:30px;max-height:92vh;overflow:auto}.modal-card h2{font-size:32px;margin:0 0 8px}.modal-card>p{font-size:13px;color:var(--muted);line-height:1.6}.field{display:block;margin:15px 0}.field span{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}.field input,.field textarea{width:100%;border:1px solid var(--line);background:white;padding:12px;color:var(--ink);outline:none}.field textarea{min-height:75px;resize:vertical}.modal-actions{display:flex;gap:12px;align-items:center}.secondary{border:1px solid var(--line);background:transparent;padding:15px 18px;font-size:11px;text-transform:uppercase}
+    @media(max-width:800px){.nav{padding:15px 18px}.navlinks{display:none}.hero{grid-template-columns:1fr}.hero-copy{padding:70px 28px}.hero-image{min-height:360px;grid-row:1}.hero{display:flex;flex-direction:column-reverse}.menu-grid{grid-template-columns:repeat(2,1fr)}.story-inner{grid-template-columns:1fr;gap:30px}.story img{height:330px}.info{grid-template-columns:1fr;gap:22px;padding:55px 28px}.section-head{display:block}.section-head p{margin-top:10px}}
+    @media(max-width:520px){.logo{font-size:24px}.hero-copy{padding:55px 22px}.hero-image{min-height:290px}.intro{padding:60px 22px}.intro h2,.section-head h2{font-size:36px}.section{padding:25px 18px 65px}.menu-grid{grid-template-columns:1fr;gap:17px}.dish img{height:230px}.story{padding:55px 20px}.story h2{font-size:38px}.footer-inner{display:grid;grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
+  </style>
+</head>
+<body>
+  <div class="topbar">Смак моменту. Атмосфера, до якої хочеться повертатися.</div>
+  <header>
+    <nav class="nav">
+      <a class="logo" href="#home">BELLO<span>R</span>A</a>
+      <div class="navlinks"><a href="#home">Головна</a><a href="#menu">Меню</a><a href="#about">Про нас</a><a href="#contacts">Контакти</a></div>
+      <button class="cart-btn" id="openCart">Ваше замовлення <b id="cartCount">0</b></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">Ресторан сучасної європейської кухні</div>
+        <h1>Смак, що<br>залишається<br><em>у пам’яті.</em></h1>
+        <p>У BELLORA знайомі інгредієнти відкриваються по-новому. Ми поєднуємо сезонні продукти, натхнення Європою та любов до деталей.</p>
+        <a class="primary" href="#menu">Переглянути меню</a>
+      </div>
+      <div class="hero-image" role="img" aria-label="Вишукано сервірований стіл у ресторані"></div>
+    </section>
+
+    <section class="intro">
+      <div class="eyebrow">Ласкаво просимо до BELLORA</div>
+      <h2>Більше, ніж просто вечеря</h2>
+      <p>Місце для неспішних розмов, особливих зустрічей і маленьких свят. Кожна страва створена так, щоб ви могли насолодитися не лише смаком, а й самим моментом.</p>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-head">
+        <div><div class="eyebrow">Обирайте улюблене</div><h2>Наше меню</h2></div>
+        <p>Добірка страв європейської кухні з якісних інгредієнтів. Додайте бажані позиції до кошика та оформіть замовлення.</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="all">Усі страви</button>
+        <button class="filter" data-category="starters">Закуски</button>
+        <button class="filter" data-category="mains">Основні страви</button>
+        <button class="filter" data-category="pasta">Паста</button>
+        <button class="filter" data-category="desserts">Десерти</button>
+        <button class="filter" data-category="drinks">Напої</button>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <section class="story" id="about">
+      <div class="story-inner">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1100&q=85" alt="Затишний інтер'єр ресторану з теплим освітленням" loading="lazy">
+        <div><div class="eyebrow">Наша філософія</div><h2>Простота — це найвища форма досконалості</h2><p>Ми віримо, що справжня гастрономія починається з поваги до продукту. Саме тому в основі нашої концепції — сезонність, збалансовані поєднання та уважність до кожної деталі.</p><p>BELLORA — вигадана концепція ресторану, створена в межах практичного екзаменаційного завдання.</p><a class="primary" href="#menu">Обрати страви</a></div>
+      </div>
+    </section>
+
+    <section class="info" id="contacts">
+      <div><div class="symbol">✦</div><h3>Завітайте до нас</h3><p>м. Суми, Україна<br>Точну адресу ресторану буде визначено після запуску бізнесу.</p></div>
+      <div><div class="symbol">◷</div><h3>Графік роботи</h3><p>Щодня<br>11:00–22:00</p></div>
+      <div><div class="symbol">✉</div><h3>Зв’язок із нами</h3><p><a href="mailto:nadezhdatorous88@gmail.com">nadezhdatorous88@gmail.com</a><br>Запитання та замовлення онлайн</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><a class="logo" href="#home">BELLO<span>R</span>A</a><p>Ресторан сучасної європейської кухні. Створюємо моменти, до яких хочеться повертатися.</p></div>
+      <div class="footer-col"><h4>Навігація</h4><p><a href="#home">Головна</a><br><a href="#menu">Меню</a><br><a href="#about">Про ресторан</a></p></div>
+      <div class="footer-col"><h4>Контакти</h4><p>м. Суми, Україна<br><a href="mailto:nadezhdatorous88@gmail.com">nadezhdatorous88@gmail.com</a></p></div>
+    </div>
+    <div class="copyright"><span>© Тороус Надія, 2026</span><span>nadezhdatorous88@gmail.com</span><span>BELLORA — навчальний проєкт</span></div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Кошик замовлення">
+    <div class="drawer-head"><h2>Ваш кошик</h2><button class="close" id="closeCart" aria-label="Закрити">×</button></div>
+    <div class="cart-list" id="cartList"><p class="empty">Ваш кошик поки порожній. Оберіть щось смачне з меню.</p></div>
+    <div class="total"><span>Разом</span><span id="cartTotal">0 ₴</span></div>
+    <button class="primary checkout" id="checkoutBtn">Оформити замовлення</button>
+  </aside>
+
+  <div class="modal" id="orderModal">
+    <form class="modal-card" id="orderForm">
+      <h2>Оформлення замовлення</h2>
+      <p>Заповніть контактні дані. Після натискання кнопки відкриється ваш поштовий сервіс із підготовленим листом ресторану.</p>
+      <label class="field"><span>Ваше ім’я *</span><input name="name" required placeholder="Як до вас звертатися"></label>
+      <label class="field"><span>Телефон *</span><input name="phone" required type="tel" placeholder="+380 XX XXX XX XX"></label>
+      <label class="field"><span>Тип замовлення</span><input name="delivery" value="Самовивіз / узгодити окремо"></label>
+      <label class="field"><span>Коментар до замовлення</span><textarea name="comment" placeholder="Побажання, адреса доставки тощо"></textarea></label>
+      <div class="modal-actions"><button class="primary" type="submit">Надіслати замовлення</button><button class="secondary" type="button" id="cancelOrder">Назад</button></div>
+    </form>
+  </div>
+
+  <script>
+    const dishes = [
+      {id:1,name:"Брускети з томатами",cat:"starters",price:185,desc:"Хрусткий хліб, стиглі томати, базилік та оливкова олія.",img:"https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=800&q=80"},
+      {id:2,name:"Буррата з персиком",cat:"starters",price:295,desc:"Ніжна буррата, сезонний персик, рукола та медова заправка.",img:"https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=800&q=80"},
+      {id:3,name:"Стейк із телятини",cat:"mains",price:620,desc:"Соковита телятина, овочі гриль та соус із зеленого перцю.",img:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80"},
+      {id:4,name:"Лосось із овочами",cat:"mains",price:485,desc:"Запечене філе лосося, спаржа та легкий лимонний соус.",img:"https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80"},
+      {id:5,name:"Паста Карбонара",cat:"pasta",price:315,desc:"Паста al dente, вершковий жовток, пармезан та бекон.",img:"https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=800&q=80"},
+      {id:6,name:"Равіолі зі шпинатом",cat:"pasta",price:345,desc:"Домашні равіолі з рикотою та шпинатом у вершковому соусі.",img:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80"},
+      {id:7,name:"Чізкейк Нью-Йорк",cat:"desserts",price:195,desc:"Кремова текстура, пісочна основа та ягідний соус.",img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80"},
+      {id:8,name:"Тірамісу",cat:"desserts",price:185,desc:"Класичний італійський десерт із маскарпоне та какао.",img:"https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80"},
+      {id:9,name:"Лимонад цитрусовий",cat:"drinks",price:125,desc:"Домашній лимонад із лимоном, апельсином та м’ятою.",img:"https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=800&q=80"}
+    ];
+    const cart = {};
+    const money = n => n.toLocaleString("uk-UA") + " ₴";
+    const grid = document.getElementById("menuGrid");
+    function renderMenu(category="all"){
+      grid.innerHTML = dishes.filter(d=>category==="all"||d.cat===category).map(d=>`
+        <article class="dish"><img src="${d.img}" alt="${d.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80'">
+          <div class="dish-body"><div class="dish-top"><h3>${d.name}</h3><span class="price">${money(d.price)}</span></div>
+          <p>${d.desc}</p><button class="add" data-add="${d.id}">＋ Додати до замовлення</button></div></article>`).join("");
+    }
+    document.getElementById("filters").addEventListener("click",e=>{
+      const b=e.target.closest("button[data-category]");if(!b)return;
+      document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderMenu(b.dataset.category);
+    });
+    grid.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const id=Number(b.dataset.add);cart[id]=(cart[id]||0)+1;renderCart();b.textContent="✓ Додано";setTimeout(()=>b.textContent="＋ Додати до замовлення",900)});
+    function renderCart(){
+      const items=Object.entries(cart).filter(([,q])=>q>0);
+      document.getElementById("cartCount").textContent=items.reduce((s,[,q])=>s+q,0);
+      document.getElementById("cartList").innerHTML=items.length?items.map(([id,q])=>{const d=dishes.find(x=>x.id===Number(id));return `<div class="cart-row"><div><strong>${d.name}</strong><small>${money(d.price)} за порцію</small></div><div class="qty"><button data-dec="${id}" aria-label="Зменшити">−</button><b>${q}</b><button data-inc="${id}" aria-label="Збільшити">＋</button></div></div>`}).join(""):'<p class="empty">Ваш кошик поки порожній. Оберіть щось смачне з меню.</p>';
+      document.getElementById("cartTotal").textContent=money(items.reduce((s,[id,q])=>s+dishes.find(d=>d.id===Number(id)).price*q,0));
+    }
+    document.getElementById("cartList").addEventListener("click",e=>{const dec=e.target.closest("[data-dec]"),inc=e.target.closest("[data-inc]");if(dec){const id=dec.dataset.dec;cart[id]=Math.max(0,(cart[id]||0)-1)}if(inc){const id=inc.dataset.inc;cart[id]=(cart[id]||0)+1}renderCart()});
+    const drawer=document.getElementById("drawer"),overlay=document.getElementById("overlay"),modal=document.getElementById("orderModal");
+    function openCart(){drawer.classList.add("show");overlay.classList.add("show")}
+    function closeCart(){drawer.classList.remove("show");overlay.classList.remove("show")}
+    document.getElementById("openCart").onclick=openCart;document.getElementById("closeCart").onclick=closeCart;overlay.onclick=closeCart;
+    document.getElementById("checkoutBtn").onclick=()=>{if(!Object.values(cart).some(q=>q>0)){alert("Спочатку додайте страви до кошика.");return}closeCart();modal.classList.add("show")};
+    document.getElementById("cancelOrder").onclick=()=>modal.classList.remove("show");
+    document.getElementById("orderForm").addEventListener("submit",e=>{
+      e.preventDefault();const f=new FormData(e.target);
+      const order=Object.entries(cart).filter(([,q])=>q>0).map(([id,q])=>{const d=dishes.find(x=>x.id===Number(id));return `${d.name} — ${q} × ${money(d.price)} = ${money(d.price*q)}`});
+      const total=Object.entries(cart).reduce((s,[id,q])=>s+dishes.find(d=>d.id===Number(id)).price*q,0);
+      const body=`Нове замовлення BELLORA\n\nКлієнт: ${f.get("name")}\nТелефон: ${f.get("phone")}\nТип замовлення: ${f.get("delivery")}\nКоментар: ${f.get("comment")||"—"}\n\nЗамовлення:\n${order.join("\n")}\n\nРазом: ${money(total)}\n\nЗверніть увагу: це навчальний демонстраційний сайт. Підтвердіть замовлення з клієнтом окремо.`;
+      window.location.href=`mailto:nadezhdatorous88@gmail.com?subject=${encodeURIComponent("Замовлення з сайту BELLORA")}&body=${encodeURIComponent(body)}`;
+      modal.classList.remove("show");
+    });
+    renderMenu();renderCart();
+  </script>
+</body>
+</html>
